@@ -1,7 +1,19 @@
 filebeat.inputs:
   - type: filestream
+    id: rcs-backend
     paths:
-      - /var/lib/docker/containers/*/*.log
+      - /var/log/rcs/app.log
+    parsers:
+      - ndjson:
+          target: ""
+          overwrite_keys: true
+
+processors:
+  - add_fields:
+      target: ""
+      fields:
+        service: "rcs-backend"
+        env: "local"
 
 output.logstash:
   hosts: ["logstash:5044"]
