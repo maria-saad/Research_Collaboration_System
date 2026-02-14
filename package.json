@@ -6,7 +6,8 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "lint": "npx lint-staged",
-    "rcs:up": "node tools/rcs-up.js"
+    "rcs:up": "node tools/rcs-up.js",
+    "rcs:health": "docker compose exec -T backend npm run rcs -- health"
   },
   "devDependencies": {
     "husky": "^9.0.0",

@@ -56,5 +56,5 @@ function openUrl(url) {
 }
 
 openUrl("http://localhost:3000");
-openUrl("http://localhost:5000");
+openUrl("http://localhost:5000/health");
 
